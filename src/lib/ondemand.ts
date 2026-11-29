@@ -5,6 +5,10 @@
 //   lra.od.grant      l'autorisation d'écoute (6 heures), renouvelée en silence ;
 //   lra.od.playlists  les dernières sélections de Marvin, pour les réécouter.
 // Le code d'invitation lui-même n'est JAMAIS gardé.
+//
+// Un titre absent du catalogue peut être DEMANDÉ : le service le cherche hors
+// catalogue, la demande attend l'accord de la radio, et le titre accepté rejoint
+// le catalogue. Rien n'est gardé ici pour ça : l'état des demandes vit côté serveur.
 import { ONDEMAND_API, type Lang } from '../config';
 
 export interface OdTrack {
@@ -220,6 +224,25 @@ export function cachedCatalogue(): OdCatalogue | null {
   return catalogue;
 }
 
+// Les pages qui montrent le catalogue s'abonnent : il change quand un titre demandé arrive.
+const catalogueListeners = new Set<() => void>();
+export function onCatalogueChange(cb: () => void): () => void {
+  catalogueListeners.add(cb);
+  return () => catalogueListeners.delete(cb);
+}
+
+/** Relit le catalogue (un titre demandé vient d'y entrer) et prévient les pages. */
+export async function reloadCatalogue(): Promise<void> {
+  const previous = catalogue;
+  catalogue = null;
+  try {
+    await fetchCatalogue();
+    catalogueListeners.forEach((cb) => cb());
+  } catch {
+    catalogue = previous; // on garde ce qu'on avait : la prochaine visite relira
+  }
+}
+
 export function fetchCatalogue(): Promise<OdCatalogue> {
   if (catalogue) return Promise.resolve(catalogue);
   if (!loading) {
@@ -285,4 +308,75 @@ export function forgetPlaylist(id: string) {
     K_PLAYLISTS,
     savedPlaylists().filter((p) => p.id !== id),
   );
+}
+
+// --- titres hors catalogue -----------------------------------------------------
+/** Où en est une demande, vu de l'auditeur. */
+export type OdRequestState = 'attente' | 'preparation' | 'disponible' | 'refusee';
+
+/** Un résultat de la recherche hors catalogue. `offer` se renvoie tel quel pour demander le titre. */
+export interface OdOffer {
+  offer: string;
+  title: string;
+  artist: string;
+  album: string | null;
+  length: number;
+  /** Déjà au catalogue (`disponible`) ou déjà demandé ; `null` = on peut le demander. */
+  etat: OdRequestState | null;
+  trackId: number | null;
+}
+
+export interface OdRequest {
+  id: string;
+  title: string;
+  artist: string;
+  album: string | null;
+  length: number;
+  /** Secondes depuis 1970. */
+  at: number;
+  etat: OdRequestState;
+  trackId: number | null;
+}
+
+interface RawOffer {
+  offer: string;
+  title: string;
+  artist: string;
+  album: string | null;
+  length: number;
+  etat: OdRequestState | null;
+  track_id: number | null;
+}
+interface RawRequest {
+  id: string;
+  title: string;
+  artist: string;
+  album: string | null;
+  length: number;
+  at: number;
+  etat: OdRequestState;
+  track_id: number | null;
+}
+
+/** Cherche un titre hors du catalogue. Lève `OdError` (`trop_de_recherches`, `recherche_indisponible`…). */
+export async function searchOutside(q: string): Promise<OdOffer[]> {
+  const r = await call<{ results: RawOffer[] }>('/request/search', { method: 'POST', body: JSON.stringify({ q }) }, 20_000, true);
+  return r.results.map(({ track_id, ...o }) => ({ ...o, trackId: track_id }));
+}
+
+/** Demande un titre trouvé par `searchOutside`. Rend où en est la demande. */
+export async function requestTitle(offer: string): Promise<{ etat: OdRequestState; trackId: number | null }> {
+  const r = await call<{ etat: OdRequestState; track_id: number | null }>(
+    '/request',
+    { method: 'POST', body: JSON.stringify({ offer }) },
+    15_000,
+    true,
+  );
+  return { etat: r.etat, trackId: r.track_id };
+}
+
+/** Les demandes de ce code, les plus récentes d'abord, et ce qu'il reste à demander aujourd'hui. */
+export async function fetchRequests(): Promise<{ requests: OdRequest[]; left: number }> {
+  const r = await call<{ requests: RawRequest[]; reste: number }>('/requests', { method: 'GET' }, 12_000, true);
+  return { requests: r.requests.map(({ track_id, ...d }) => ({ ...d, trackId: track_id })), left: r.reste };
 }

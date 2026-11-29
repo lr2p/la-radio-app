@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { cachedCatalogue, fetchCatalogue, OdError, type OdCatalogue } from './ondemand';
+import { cachedCatalogue, fetchCatalogue, onCatalogueChange, OdError, type OdCatalogue } from './ondemand';
 
 /** Le catalogue à la demande, chargé une fois par visite et partagé entre les pages. */
 export function useCatalogue(): { catalogue: OdCatalogue | null; error: string | null; retry: () => void } {
@@ -17,6 +17,8 @@ export function useCatalogue(): { catalogue: OdCatalogue | null; error: string |
       alive = false;
     };
   }, [catalogue, attempt]);
+  // Un titre demandé vient d'entrer au catalogue : on montre la nouvelle liste.
+  useEffect(() => onCatalogueChange(() => setCatalogue(cachedCatalogue())), []);
   const retry = useCallback(() => setAttempt((n) => n + 1), []);
   return { catalogue, error, retry };
 }

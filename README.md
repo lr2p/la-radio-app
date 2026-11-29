@@ -62,6 +62,12 @@ serveur lui remet en échange du code, jamais le code.
   - *Entrer* : `POST /app-api/session {code}` → un jeton de session (30 jours) et une
     autorisation d'écoute (6 heures). Les codes se créent et se révoquent dans la console
     de la radio, page `/dj/ondemand`.
+  - *Demander un titre absent* (`src/components/TitleRequests.tsx`) :
+    `POST /app-api/request/search {q}` rend des lignes signées (titre, artiste, album,
+    durée), `POST /app-api/request {offer}` dépose la demande, `GET /app-api/requests` dit
+    où elle en est (`attente`, `preparation`, `disponible`, `refusee`). L'app ne télécharge
+    rien : la demande attend l'accord donné dans la console de la radio, et le titre
+    accepté rejoint le catalogue (famille `demandes`).
   - *Écouter* : l'adresse d'un titre est `/app-api/audio/<id>?g=<autorisation>`, composée
     sur place, sans requête. L'autorisation se renouvelle **pendant** l'écoute
     (`ensureGrant`), jamais entre deux titres : écran verrouillé, le passage au suivant ne

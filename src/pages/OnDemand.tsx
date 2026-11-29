@@ -2,16 +2,20 @@ import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore
 import { Link, useNavigate } from 'react-router-dom';
 import { Close, Lock, Search, Shuffle, Spinner } from '../components/Icons';
 import { SongList, type SongState } from '../components/SongList';
+import { OutsideSearch, RequestStrip, useRequests } from '../components/TitleRequests';
 import {
   askMarvin,
+  cachedCatalogue,
   ensureGrant,
   flat,
   isUnlocked,
   lock,
   OdError,
   onLockChange,
+  reloadCatalogue,
   savedPlaylists,
   unlock,
+  type OdRequest,
   type OdTrack,
 } from '../lib/ondemand';
 import { useCatalogue } from '../lib/useCatalogue';
@@ -203,6 +207,49 @@ function Unlocked() {
     },
     [filtered, source, playSongs, pause],
   );
+  // --- titres demandés (hors catalogue)
+  const { data: reqData, refresh: refreshRequests } = useRequests();
+  const [outsideOpen, setOutsideOpen] = useState(false);
+  // La bande « Vos demandes » n'apparaît pas pendant qu'on demande : elle est
+  // au-dessus du panneau et le ferait descendre sous le doigt. Elle se montre
+  // à la fermeture. Une fois là, elle se met à jour librement (hauteur fixe).
+  const [strip, setStrip] = useState<OdRequest[]>([]);
+  useEffect(() => {
+    if (!reqData) return;
+    setStrip((cur) => (outsideOpen && cur.length === 0 ? cur : reqData.requests));
+  }, [reqData, outsideOpen]);
+  // Un titre demandé vient d'arriver : le catalogue en main ne le connaît pas encore.
+  const reloaded = useRef(new Set<number>());
+  useEffect(() => {
+    if (!catalogue || !reqData) return;
+    const fresh = reqData.requests.find(
+      (r) => r.etat === 'disponible' && r.trackId != null && !catalogue.byId.has(r.trackId) && !reloaded.current.has(r.trackId),
+    );
+    if (fresh?.trackId != null) {
+      reloaded.current.add(fresh.trackId);
+      reloadCatalogue();
+    }
+  }, [catalogue, reqData]);
+  const requestSource = useMemo(() => ({ title: s.ondemand.requests, path: '/ondemand' }), [s]);
+  const playById = useCallback(
+    async (id: number) => {
+      let song = cachedCatalogue()?.byId.get(id);
+      if (!song) {
+        await reloadCatalogue();
+        song = cachedCatalogue()?.byId.get(id);
+      }
+      if (song) playSongs(song, [song], requestSource);
+    },
+    [playSongs, requestSource],
+  );
+  const onOutsideChange = useCallback(
+    (open: boolean, requested: boolean) => {
+      setOutsideOpen(open);
+      if (!open && requested) refreshRequests();
+    },
+    [refreshRequests],
+  );
+
   const shuffle = () => {
     if (!filtered.length) return;
     const mixed = [...filtered];
@@ -277,6 +324,8 @@ function Unlocked() {
         </>
       )}
 
+      <RequestStrip requests={strip} onPlay={playById} />
+
       <div className="od-cat-head">
         <h2 className="section-title">{s.ondemand.catalogue}</h2>
         {catalogue && <span className="od-count">{s.ondemand.count(filtered.length)}</span>}
@@ -327,6 +376,8 @@ function Unlocked() {
               </button>
             ))}
           </div>
+
+          <OutsideSearch q={q} left={reqData?.left ?? null} onPlay={playById} onOpenChange={onOutsideChange} />
 
           {filtered.length > 1 && (
             <button className="btn ghost od-shuffle" onClick={shuffle}>

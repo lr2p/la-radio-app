@@ -22,10 +22,18 @@
 | Marvin (sélection sur demande) | **en production** | 4 à 5 s sur `glm-5.3-flash`, 16-17 titres tous au catalogue ; filet OpenAI seul : 5,3 s |
 | Onglet « À la demande » de l'app | **construit, testé en local** (Chromium mobile 390 px et 320 px) | Playwright contre le vrai service : code, recherche, lecture, déplacement, suivant automatique, sélection de Marvin, autorisation expirée, session refusée, non-régression direct + podcast |
 | Codes d'invitation | console de la radio, page `/dj/ondemand` | créé, listé, relayé depuis le Mac |
+| Demander un titre absent (29/11, soir) | **en production** | de bout en bout sur un vrai titre : recherche hors catalogue → demande → accord dans `/dj/ondemand` → téléchargé par le Mac en 24 s → déposé sur l'étagère « App · À la demande » (playlist 80) → au catalogue de l'app 30 s plus tard → lu (`206`). Playwright 390 et 320 px : panneau, « Demander », bande « Vos demandes », lecture |
 
 **Pas prouvé :** l'enchaînement des titres **écran verrouillé sur un vrai iPhone**. Tout est
 fait pour qu'il ne dépende d'aucune requête (l'adresse du titre suivant se compose sur
 place), mais seul un téléphone le dira — même réserve que pour le reste de l'app.
+
+**Demander un titre absent :** sous la recherche, « Chercher … hors catalogue » interroge
+YouTube Music côté service, l'auditeur choisit la ligne et la demande. **Rien n'est
+téléchargé sans l'accord de Leeroy** (console, page `/dj/ondemand`, panneau « Titres
+demandés » ; un message Telegram le prévient). Le téléchargement se fait sur le Mac, donc
+seulement quand il est éveillé. Le titre accepté n'entre pas dans la rotation de la radio.
+Plafonds : 5 demandes par code et par jour, 20 recherches par heure.
 
 **À savoir :** le code d'invitation réduit l'exposition, il ne crée pas le droit de proposer
 des titres du commerce à la demande. La session vit sur l'origine `lr2p.github.io` : le jour

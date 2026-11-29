@@ -24,6 +24,14 @@ export interface OdTrack {
   note: string | null;
   /** Artiste + titre + album + famille, sans accents ni ponctuation : ce que la recherche compare. */
   hay: string;
+  /**
+   * Les repères d'enchaînement de l'antenne, en secondes, quand le titre en a :
+   * où commence le son, où il finit, et où le titre SUIVANT entre. Le lecteur
+   * s'en sert pour enchaîner comme la radio (cf. PlayerContext).
+   */
+  cueIn: number | null;
+  cueOut: number | null;
+  mixAt: number | null;
 }
 
 export interface OdCatalogue {
@@ -214,7 +222,19 @@ interface RawCatalogue {
   built_at: string | null;
   art_base: string;
   familles: { id: string; n: number }[];
-  tracks: { id: number; a: string; t: string; al: string | null; f: string; l: number; art: string | null; m: string | null }[];
+  tracks: {
+    id: number;
+    a: string;
+    t: string;
+    al: string | null;
+    f: string;
+    l: number;
+    art: string | null;
+    m: string | null;
+    ci?: number;
+    co?: number;
+    x?: number;
+  }[];
 }
 
 let catalogue: OdCatalogue | null = null;
@@ -259,6 +279,9 @@ export function fetchCatalogue(): Promise<OdCatalogue> {
           note: t.m,
           // La famille en fait partie : taper « bresil » ou « jazz » doit trouver quelque chose.
           hay: flat(`${t.a} ${t.t} ${t.al ?? ''} ${t.f}`),
+          cueIn: t.ci ?? null,
+          cueOut: t.co ?? null,
+          mixAt: t.x ?? null,
         }));
         catalogue = {
           builtAt: raw.built_at,

@@ -23,10 +23,18 @@
 | Onglet « À la demande » de l'app | **construit, testé en local** (Chromium mobile 390 px et 320 px) | Playwright contre le vrai service : code, recherche, lecture, déplacement, suivant automatique, sélection de Marvin, autorisation expirée, session refusée, non-régression direct + podcast |
 | Codes d'invitation | console de la radio, page `/dj/ondemand` | créé, listé, relayé depuis le Mac |
 | Demander un titre absent (29/11, soir) | **en production** | de bout en bout sur un vrai titre : recherche hors catalogue → demande → accord dans `/dj/ondemand` → téléchargé par le Mac en 24 s → déposé sur l'étagère « App · À la demande » (playlist 80) → au catalogue de l'app 30 s plus tard → lu (`206`). Playwright 390 et 320 px : panneau, « Demander », bande « Vos demandes », lecture |
+| Enchaînement « comme la radio » (29/11, soir) | **en production** | Chromium, vrais titres : le suivant entre 4 s avant la fin, le sortant se fond jusqu'à 0, aucun instant muet ; deux enchaînements de suite (voies inversées) ; pause en plein recouvrement ; fin brutale (le suivant part de la voie déjà chargée en 0,3 s) ; refus simulé de la seconde voie → enchaînement simple ; direct et podcast toujours sur une seule voie |
 
 **Pas prouvé :** l'enchaînement des titres **écran verrouillé sur un vrai iPhone**. Tout est
 fait pour qu'il ne dépende d'aucune requête (l'adresse du titre suivant se compose sur
 place), mais seul un téléphone le dira — même réserve que pour le reste de l'app.
+
+**Enchaînement :** deux voies audio dans `PlayerContext.tsx` (`audio` qu'on pilote, `spare`
+qui charge le suivant) ; elles échangent leurs rôles à chaque titre. Les écouteurs sont posés
+sur les deux et ne retiennent que la voie pilotée (`mine`). **Pas prouvé sur iPhone** : iOS
+ignore `volume` (donc 1 s de recouvrement sans fondu) et peut refuser de démarrer une seconde
+voie écran verrouillé — la voie est « amorcée » par 50 ms de silence au premier toucher, et
+en cas de refus on retombe sur l'enchaînement d'avant. À écouter sur un téléphone.
 
 **Demander un titre absent :** sous la recherche, « Chercher … hors catalogue » interroge
 YouTube Music côté service, l'auditeur choisit la ligne et la demande. **Rien n'est

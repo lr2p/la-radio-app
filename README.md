@@ -62,6 +62,14 @@ serveur lui remet en échange du code, jamais le code.
   - *Entrer* : `POST /app-api/session {code}` → un jeton de session (30 jours) et une
     autorisation d'écoute (6 heures). Les codes se créent et se révoquent dans la console
     de la radio, page `/dj/ondemand`.
+  - *Enchaîner comme la radio* (`src/player/PlayerContext.tsx`, 29/11/2026) : le lecteur a
+    **deux voies audio**. Vingt secondes avant la fin d'un titre, le suivant se charge sur la
+    seconde ; il entre au repère de l'antenne (`mixAt`, sinon 4 s avant `cueOut`, sinon 2 s
+    avant la fin) pendant que le titre en cours se fond, puis les deux voies échangent leurs
+    rôles. Les repères (`cueIn`, `cueOut`, `mixAt`) viennent du catalogue : ce sont ceux
+    d'AzuraCast, posés par `silence_trim`. Sur iOS le volume ne se règle pas : pas de fondu,
+    donc 1 s de recouvrement seulement. Si la seconde voie ne peut pas démarrer, rien ne
+    casse : le titre finit et le suivant part comme avant.
   - *Demander un titre absent* (`src/components/TitleRequests.tsx`) :
     `POST /app-api/request/search {q}` rend des lignes signées (titre, artiste, album,
     durée), `POST /app-api/request {offer}` dépose la demande, `GET /app-api/requests` dit

@@ -14,6 +14,24 @@
 | Android (Capacitor) | **APK de test fabriqué dans le nuage** : workflow `android.yml` (Actions → android → Run workflow), artefact `la-radio-ai-debug-apk` | run réussi le 19/09, APK produit ; **pas encore installé sur un téléphone** |
 | iOS natif | pas commencé (compte Apple Developer requis) | — |
 
+## L'écoute à la demande (29/11/2026)
+
+| Brique | État | Vérifié comment |
+|---|---|---|
+| Service `la-radio-ondemand` (VPS) + `https://stream.la-radio.ai/app-api/` | **en production** | curl : code faux 403, 6ᵉ essai 429, catalogue 401/200/304, audio `Range` → 206, autorisation fausse 403, id hors catalogue 404 ; flux de la radio contrôlé avant et après le rechargement de nginx |
+| Marvin (sélection sur demande) | **en production** | 4 à 5 s sur `glm-5.3-flash`, 16-17 titres tous au catalogue ; filet OpenAI seul : 5,3 s |
+| Onglet « À la demande » de l'app | **construit, testé en local** (Chromium mobile 390 px et 320 px) | Playwright contre le vrai service : code, recherche, lecture, déplacement, suivant automatique, sélection de Marvin, autorisation expirée, session refusée, non-régression direct + podcast |
+| Codes d'invitation | console de la radio, page `/dj/ondemand` | créé, listé, relayé depuis le Mac |
+
+**Pas prouvé :** l'enchaînement des titres **écran verrouillé sur un vrai iPhone**. Tout est
+fait pour qu'il ne dépende d'aucune requête (l'adresse du titre suivant se compose sur
+place), mais seul un téléphone le dira — même réserve que pour le reste de l'app.
+
+**À savoir :** le code d'invitation réduit l'exposition, il ne crée pas le droit de proposer
+des titres du commerce à la demande. La session vit sur l'origine `lr2p.github.io` : le jour
+où l'app passe sur `app.la-radio.ai`, chacun retape son code (ils sont réutilisables).
+Détail du service : `la-radio-magazine/ARCHITECTURE.md`, « L'écoute à la demande de l'app ».
+
 ## ⬅️ Par quoi reprendre
 
 1. **Ouvrir https://lr2p.github.io/la-radio-app/ sur un téléphone** et l'installer (iPhone :

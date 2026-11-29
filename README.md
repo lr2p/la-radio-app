@@ -1,8 +1,8 @@
 # La Radio AI — l'app
 
 L'app d'écoute de **La Radio AI** : le direct des deux antennes (français, anglais), les
-podcasts de toutes les émissions telles qu'elles sont passées à l'antenne, et les films de
-Marvin. Une **PWA** : elle s'installe sur iPhone et Android depuis le navigateur, sans store,
+podcasts de toutes les émissions telles qu'elles sont passées à l'antenne, les films de
+Marvin, et — sur invitation — l'écoute à la demande de tout le catalogue. Une **PWA** : elle s'installe sur iPhone et Android depuis le navigateur, sans store,
 et se met à jour toute seule.
 
 > Pour reprendre le chantier, lire **`HANDOFF.md`** d'abord. Ce README dit comment ça
@@ -16,10 +16,14 @@ et se met à jour toute seule.
 | Le direct | AzuraCast, flux publics `stream.la-radio.ai` (FR) et `:8010` / `/listen/airia/` (EN) |
 | Les podcasts | AzuraCast, station 1, API publique `/api/station/1/public/podcasts` + flux RSS |
 | Leur alimentation | `la-radio-magazine/scripts/vps/podcasts-sync.py`, cron VPS toutes les 15 min |
+| L'écoute à la demande | `stream.la-radio.ai/app-api/` — service `ondemand-api.py` du VPS (`la-radio-magazine/scripts/vps/`) |
 | Les vidéos | `public/videos.json`, régénéré toutes les 2 h par le workflow (`scripts/videos.mjs`), et dans la minute quand le studio de Marvin sonne le dépôt |
 
 L'app ne possède **aucun secret** et ne parle qu'à des points d'entrée publics : c'est ce
-qui permet de la servir en statique et de l'installer chez n'importe qui.
+qui permet de la servir en statique et de l'installer chez n'importe qui. **Une exception,
+depuis le 29/11/2026 : l'écoute à la demande**, qui s'ouvre avec un code d'invitation (voir
+plus bas). L'app n'y gagne toujours aucun secret à elle : elle garde le jeton que le
+serveur lui remet en échange du code, jamais le code.
 
 ## Comment ça marche
 
@@ -50,6 +54,29 @@ qui permet de la servir en statique et de l'installer chez n'importe qui.
   beaucoup sortent en 9:16 et YouTube les classe en Shorts, alors que les shorts de
   promotion de Richard durent moins d'une minute. Rien à tenir à jour à la main : une
   nouvelle vidéo entre dans l'app toute seule.
+* **L'écoute à la demande** (onglet « À la demande », `src/pages/OnDemand.tsx`,
+  `src/pages/Selection.tsx`, `src/lib/ondemand.ts`) : tout le catalogue musical de la radio
+  titre par titre (recherche, familles, lecture aléatoire), et **Marvin** qui compose une
+  sélection sur une demande écrite. Le catalogue est de la musique sous droits et la
+  licence couvre le flux : rien n'y est public.
+  - *Entrer* : `POST /app-api/session {code}` → un jeton de session (30 jours) et une
+    autorisation d'écoute (6 heures). Les codes se créent et se révoquent dans la console
+    de la radio, page `/dj/ondemand`.
+  - *Écouter* : l'adresse d'un titre est `/app-api/audio/<id>?g=<autorisation>`, composée
+    sur place, sans requête. L'autorisation se renouvelle **pendant** l'écoute
+    (`ensureGrant`), jamais entre deux titres : écran verrouillé, le passage au suivant ne
+    dépend d'aucun appel. Si un titre ne se lit pas (autorisation expirée après une longue
+    pause, fichier disparu), le lecteur renouvelle et reprend au même endroit, puis passe
+    au suivant, puis s'arrête au bout de trois échecs (`recoverSong` dans
+    `PlayerContext.tsx`).
+  - *Marvin* : `POST /app-api/playlist {prompt, lang}` → `{title, note, tracks}`, quatre
+    à cinq secondes. Les douze dernières sélections restent sur l'appareil
+    (`lra.od.playlists`).
+  - *Le lecteur* : troisième sorte de piste (`kind: 'song'`) à côté du direct et des
+    épisodes — file d'attente, précédent/suivant, écran verrouillé ; ni saut de 15/30 s ni
+    vitesse (ce sont des gestes de podcast), pas de reprise mémorisée.
+  - Le service worker ne met **rien** de `/app-api/` en cache (aucune règle ne le vise) :
+    à garder en tête avant d'ajouter une règle large dans `vite.config.ts`.
 * **La publication immédiate** : quand Leeroy colle le lien YouTube d'un film dans le
   panneau Publication du studio de Marvin, le studio sonne ce dépôt
   (`repository_dispatch` de type `video`, `marvin-video/publication.py`) et l'app est à

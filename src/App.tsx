@@ -5,6 +5,8 @@ import { SettingsProvider, useSettings } from './lib/settings';
 import { PlayerProvider } from './player/PlayerContext';
 import About from './pages/About';
 import Live from './pages/Live';
+import OnDemand from './pages/OnDemand';
+import Selection from './pages/Selection';
 import Player from './pages/Player';
 import Podcasts from './pages/Podcasts';
 import Show from './pages/Show';
@@ -27,6 +29,8 @@ function Shell() {
         <Route path="/podcasts" element={<Podcasts />} />
         <Route path="/podcasts/:id" element={<Show />} />
         <Route path="/videos" element={<Videos />} />
+        <Route path="/ondemand" element={<OnDemand />} />
+        <Route path="/ondemand/selection/:id" element={<Selection />} />
         <Route path="/about" element={<About />} />
         <Route path="/player" element={<Player />} />
         <Route path="*" element={<Live />} />

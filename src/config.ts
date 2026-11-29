@@ -48,6 +48,16 @@ export const STATIONS: Record<StationId, Station> = {
   },
 };
 
+/**
+ * L'écoute à la demande — la SEULE porte de l'app qui ne soit pas publique.
+ * Un petit service sur le serveur de la radio (ondemand-api.py, côté magazine) :
+ * il vérifie un code d'invitation, rend le catalogue, fait répondre Marvin et
+ * autorise l'écoute d'un titre par un lien signé de quelques heures. L'app ne
+ * détient toujours aucun secret : seulement le jeton que ce service lui remet
+ * en échange du code.
+ */
+export const ONDEMAND_API = `${AZ}/app-api`;
+
 /** Les podcasts vivent tous sur la station 1, quelle que soit leur langue. */
 export const PODCASTS_API = `${AZ}/api/station/1/public`;
 

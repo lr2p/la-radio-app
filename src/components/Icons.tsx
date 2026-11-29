@@ -108,3 +108,45 @@ export const External = ({ size, ...p }: P) => (
     <path d="M14 3h7v7M21 3l-9 9M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
   </svg>
 );
+export const Disc = ({ size, ...p }: P) => (
+  <svg {...base(size)} {...p}>
+    <circle cx="12" cy="12" r="10" />
+    <circle cx="12" cy="12" r="3" />
+    <path d="M12 6a6 6 0 0 0-6 6" />
+  </svg>
+);
+export const Search = ({ size, ...p }: P) => (
+  <svg {...base(size)} {...p}>
+    <circle cx="11" cy="11" r="7" />
+    <path d="m20 20-3.5-3.5" />
+  </svg>
+);
+export const Close = ({ size, ...p }: P) => (
+  <svg {...base(size)} {...p}>
+    <path d="M18 6 6 18M6 6l12 12" />
+  </svg>
+);
+export const Shuffle = ({ size, ...p }: P) => (
+  <svg {...base(size)} {...p}>
+    <path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" />
+  </svg>
+);
+export const Lock = ({ size, ...p }: P) => (
+  <svg {...base(size)} {...p}>
+    <rect x="4" y="11" width="16" height="10" rx="2" />
+    <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+  </svg>
+);
+export const Trash = ({ size, ...p }: P) => (
+  <svg {...base(size)} {...p}>
+    <path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" />
+  </svg>
+);
+/** Trois barres qui bougent : « ce titre est en train de jouer ». */
+export const Bars = ({ size = 20 }: { size?: number }) => (
+  <span className="bars" style={{ width: size, height: size }} aria-hidden>
+    <i />
+    <i />
+    <i />
+  </span>
+);

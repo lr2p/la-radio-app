@@ -34,6 +34,14 @@ export function formatClock(s: number): string {
   return formatDuration(Math.max(1, s)) || '0:00';
 }
 
+/**
+ * La ponctuation française ne se détache pas du mot : sans espace insécable,
+ * un « : » ou un « ? » part seul en début de ligne sur un écran étroit.
+ */
+export function frTypo(text: string): string {
+  return text.replace(/ ([:;!?»])/g, '\u202f$1').replace(/« /g, '«\u202f');
+}
+
 /** Coupe la description à un paragraphe lisible, sans le pied de page de la charte. */
 export function shortDescription(text: string, max = 220): string {
   const first = text.split(/\n\n+/)[0] ?? '';

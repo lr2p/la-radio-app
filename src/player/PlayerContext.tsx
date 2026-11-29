@@ -1,10 +1,19 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { STATIONS, type StationId } from '../config';
 import type { Episode, Podcast, Song } from '../lib/api';
+import { audioUrl, ensureGrant, grantValid, refreshGrant, type OdTrack } from '../lib/ondemand';
+
+/** D'où vient la file d'un titre à la demande : une sélection de Marvin, ou le catalogue. */
+export interface SongSource {
+  title: string;
+  /** La page qui affiche cette file (pour y revenir depuis le lecteur). */
+  path: string;
+}
 
 export type Track =
   | { kind: 'live'; station: StationId }
-  | { kind: 'episode'; episode: Episode; podcast: Podcast; queue: Episode[] };
+  | { kind: 'episode'; episode: Episode; podcast: Podcast; queue: Episode[] }
+  | { kind: 'song'; song: OdTrack; queue: OdTrack[]; source: SongSource | null };
 
 export type Status = 'idle' | 'loading' | 'playing' | 'paused' | 'error';
 
@@ -21,6 +30,8 @@ interface PlayerState {
 interface PlayerApi extends PlayerState {
   playLive: (station: StationId) => void;
   playEpisode: (episode: Episode, podcast: Podcast, queue?: Episode[]) => void;
+  /** Un titre à la demande, et la file dont il fait partie (catalogue filtré, sélection de Marvin). */
+  playSongs: (song: OdTrack, queue: OdTrack[], source?: SongSource | null) => void;
   toggle: () => void;
   pause: () => void;
   seek: (seconds: number) => void;
@@ -32,6 +43,7 @@ interface PlayerApi extends PlayerState {
   /** Position mémorisée d'un épisode (0 si jamais écouté). */
   savedPosition: (episodeId: string) => number;
   isCurrent: (episodeId: string) => boolean;
+  isCurrentSong: (songId: number) => boolean;
   stop: () => void;
 }
 
@@ -85,11 +97,25 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
   });
   const trackRef = useRef<Track | null>(null);
   trackRef.current = track;
+  // Les écouteurs de l'élément audio sont posés UNE fois : ils atteignent les
+  // démarreurs par ces références, sinon ils garderaient ceux du premier rendu
+  // (et, avec eux, la vitesse de lecture du premier rendu).
+  const startEpisodeRef = useRef<(e: Episode, p: Podcast, q?: Episode[]) => void>(() => undefined);
+  const startSongRef = useRef<(s: OdTrack, q: OdTrack[], src: SongSource | null, from?: number) => void>(() => undefined);
+  /** Le titre à la demande demandé en dernier — connu tout de suite, avant le rendu. */
+  const songIdRef = useRef<number | null>(null);
+  const songPosRef = useRef(0);
+  /** Mémoire des échecs de lecture d'un titre à la demande (cf. `recoverSong`). */
+  const failRef = useRef({ id: 0, retried: false, streak: 0 });
 
   // --- Écouteurs de l'élément audio, posés une fois --------------------------
   useEffect(() => {
     if (!audio) return;
-    const onPlaying = () => setStatus('playing');
+    const onPlaying = () => {
+      setStatus('playing');
+      failRef.current.retried = false;
+      failRef.current.streak = 0;
+    };
     const onPause = () => {
       if (audio.ended) return;
       setStatus((s) => (s === 'idle' ? s : 'paused'));
@@ -102,6 +128,12 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
         setDuration(audio.duration);
         if (Math.floor(audio.currentTime) % 5 === 0) writePos(t.episode.id, audio.currentTime, audio.duration);
       }
+      if (t?.kind === 'song') {
+        songPosRef.current = audio.currentTime;
+        if (Number.isFinite(audio.duration)) setDuration(audio.duration);
+        // L'autorisation d'écoute se renouvelle PENDANT qu'on écoute, pas entre deux titres.
+        if (Math.floor(audio.currentTime) % 60 === 30) ensureGrant();
+      }
     };
     const onMeta = () => {
       if (Number.isFinite(audio.duration)) setDuration(audio.duration);
@@ -113,14 +145,56 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
         const i = t.queue.findIndex((e) => e.id === t.episode.id);
         const nextEp = i >= 0 ? t.queue[i + 1] : undefined;
         if (nextEp) {
-          startEpisode(nextEp, t.podcast, t.queue);
+          startEpisodeRef.current(nextEp, t.podcast, t.queue);
+          return;
+        }
+      }
+      if (t?.kind === 'song') {
+        const i = t.queue.findIndex((x) => x.id === t.song.id);
+        const nextSong = i >= 0 ? t.queue[i + 1] : undefined;
+        if (nextSong) {
+          startSongRef.current(nextSong, t.queue, t.source);
           return;
         }
       }
       setStatus('paused');
     };
+    // Un titre à la demande qui ne se lit pas a deux causes ordinaires :
+    // l'autorisation d'écoute a expiré (pause de plusieurs heures), ou le
+    // fichier n'existe plus. Premier échec : on renouvelle l'autorisation et on
+    // reprend au même endroit. Second échec sur le même titre : on passe au
+    // suivant. Trois titres de suite en échec : on s'arrête (hors ligne, ou
+    // accès retiré) plutôt que de dévaler toute la file.
+    const recoverSong = (t: Extract<Track, { kind: 'song' }>) => {
+      const f = failRef.current;
+      if (f.id !== t.song.id) {
+        f.id = t.song.id;
+        f.retried = false;
+      }
+      if (!f.retried) {
+        f.retried = true;
+        const at = songPosRef.current;
+        setStatus('loading');
+        refreshGrant()
+          .then(() => {
+            if (songIdRef.current === t.song.id) startSongRef.current(t.song, t.queue, t.source, at);
+          })
+          .catch(() => setStatus('error'));
+        return;
+      }
+      f.streak += 1;
+      const i = t.queue.findIndex((x) => x.id === t.song.id);
+      const nextSong = i >= 0 ? t.queue[i + 1] : undefined;
+      if (nextSong && f.streak < 3) startSongRef.current(nextSong, t.queue, t.source);
+      else setStatus('error');
+    };
     const onError = () => {
       if (!audio.src) return;
+      const t = trackRef.current;
+      if (t?.kind === 'song') {
+        recoverSong(t);
+        return;
+      }
       setStatus('error');
     };
     audio.addEventListener('playing', onPlaying);
@@ -148,6 +222,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
   const startLive = useCallback((station: StationId) => {
     if (!audio) return;
     const st = STATIONS[station];
+    songIdRef.current = null;
     setTrack({ kind: 'live', station });
     setPosition(0);
     setDuration(0);
@@ -161,6 +236,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
 
   const startEpisode = useCallback((episode: Episode, podcast: Podcast, queue: Episode[] = []) => {
     if (!audio) return;
+    songIdRef.current = null;
     setTrack({ kind: 'episode', episode, podcast, queue });
     setStatus('loading');
     setDuration(episode.duration ?? 0);
@@ -187,6 +263,46 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
       seekThenPlay();
     }
   }, [rate]);
+  startEpisodeRef.current = startEpisode;
+
+  const startSong = useCallback((song: OdTrack, queue: OdTrack[], source: SongSource | null, from = 0) => {
+    if (!audio) return;
+    songIdRef.current = song.id;
+    songPosRef.current = from;
+    setTrack({ kind: 'song', song, queue, source });
+    setStatus('loading');
+    setDuration(song.length || 0);
+    setPosition(from);
+    const go = () => {
+      // On a pu demander un autre titre pendant le renouvellement de l'autorisation.
+      if (songIdRef.current !== song.id) return;
+      audio.playbackRate = 1; // la musique ne s'accélère pas : la vitesse est un réglage des podcasts
+      audio.src = audioUrl(song.id);
+      audio.load();
+      if (from > 0) {
+        audio.addEventListener(
+          'loadedmetadata',
+          () => {
+            try {
+              audio.currentTime = from;
+            } catch {
+              /* on jouera du début */
+            }
+          },
+          { once: true },
+        );
+      }
+      // Un échec de chargement arrive par l'événement `error` (cf. recoverSong) ;
+      // ici ne reste que le refus de lecture automatique.
+      audio.play().catch((e: unknown) => {
+        if ((e as { name?: string })?.name === 'NotAllowedError') setStatus('paused');
+      });
+    };
+    if (grantValid()) go();
+    else refreshGrant().then(go).catch(() => setStatus('error'));
+    ensureGrant();
+  }, []);
+  startSongRef.current = startSong;
 
   const playLive = useCallback(
     (station: StationId) => {
@@ -207,6 +323,19 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
       startEpisode(episode, podcast, queue ?? [episode]);
     },
     [startEpisode],
+  );
+
+  const playSongs = useCallback(
+    (song: OdTrack, queue: OdTrack[], source: SongSource | null = null) => {
+      const t = trackRef.current;
+      if (t?.kind === 'song' && t.song.id === song.id && audio && audio.src && status !== 'error') {
+        if (audio.paused) audio.play().catch(() => undefined);
+        return;
+      }
+      failRef.current = { id: 0, retried: false, streak: 0 };
+      startSong(song, queue.length ? queue : [song], source);
+    },
+    [startSong, status],
   );
 
   const pause = useCallback(() => {
@@ -233,14 +362,19 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
       return;
     }
     if (t.kind === 'live') startLive(t.station);
-    else {
+    else if (t.kind === 'song' && status === 'error') {
+      // Après un échec, « lecture » retente pour de bon, à l'endroit où l'on était.
+      failRef.current = { id: 0, retried: false, streak: 0 };
+      startSong(t.song, t.queue, t.source, songPosRef.current);
+    } else {
       setStatus('loading');
       audio.play().catch(() => setStatus('error'));
     }
-  }, [status, pause, startLive]);
+  }, [status, pause, startLive, startSong]);
 
   const seek = useCallback((seconds: number) => {
-    if (!audio || trackRef.current?.kind !== 'episode') return;
+    const kind = trackRef.current?.kind;
+    if (!audio || (kind !== 'episode' && kind !== 'song')) return;
     const d = audio.duration || duration || 0;
     const target = Math.max(0, d ? Math.min(seconds, d - 0.5) : seconds);
     try {
@@ -266,12 +400,27 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
   const step = useCallback(
     (dir: 1 | -1) => {
       const t = trackRef.current;
+      if (t?.kind === 'song') {
+        // « Précédent » en cours de titre le reprend au début, comme sur n'importe quel lecteur.
+        if (dir === -1 && audio && audio.currentTime > 3) {
+          audio.currentTime = 0;
+          setPosition(0);
+          return;
+        }
+        const i = t.queue.findIndex((x) => x.id === t.song.id);
+        const target = i >= 0 ? t.queue[i + dir] : undefined;
+        if (target) {
+          failRef.current = { id: 0, retried: false, streak: 0 };
+          startSong(target, t.queue, t.source);
+        }
+        return;
+      }
       if (t?.kind !== 'episode') return;
       const i = t.queue.findIndex((e) => e.id === t.episode.id);
       const target = i >= 0 ? t.queue[i + dir] : undefined;
       if (target) startEpisode(target, t.podcast, t.queue);
     },
-    [startEpisode],
+    [startEpisode, startSong],
   );
   const next = useCallback(() => step(1), [step]);
   const prev = useCallback(() => step(-1), [step]);
@@ -303,6 +452,17 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
           ? [{ src: liveSong.art, sizes: '512x512', type: 'image/jpeg' }]
           : [{ src: new URL('icons/icon-512.png', document.baseURI).href, sizes: '512x512', type: 'image/png' }],
       });
+    } else if (track.kind === 'song') {
+      ms.metadata = new MediaMetadata({
+        title: track.song.title,
+        artist: track.song.artist,
+        album: track.song.album || track.source?.title || 'La Radio AI',
+        artwork: [
+          track.song.art
+            ? { src: track.song.art, sizes: '512x512', type: 'image/jpeg' }
+            : { src: new URL('icons/icon-512.png', document.baseURI).href, sizes: '512x512', type: 'image/png' },
+        ],
+      });
     } else {
       ms.metadata = new MediaMetadata({
         title: track.episode.title,
@@ -326,9 +486,10 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     set('play', () => toggle());
     set('pause', () => pause());
     set('stop', () => stop());
-    if (track?.kind === 'episode') {
-      set('seekbackward', (d) => skip(-(d.seekOffset ?? 15)));
-      set('seekforward', (d) => skip(d.seekOffset ?? 30));
+    if (track?.kind === 'episode' || track?.kind === 'song') {
+      const music = track.kind === 'song';
+      set('seekbackward', (d) => skip(-(d.seekOffset ?? (music ? 10 : 15))));
+      set('seekforward', (d) => skip(d.seekOffset ?? (music ? 10 : 30)));
       set('seekto', (d) => (d.seekTime != null ? seek(d.seekTime) : undefined));
       set('nexttrack', () => next());
       set('previoustrack', () => prev());
@@ -345,8 +506,8 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     if (!('mediaSession' in navigator)) return;
     try {
       navigator.mediaSession.playbackState = status === 'playing' ? 'playing' : status === 'paused' ? 'paused' : 'none';
-      if (track?.kind === 'episode' && duration > 0 && position <= duration) {
-        navigator.mediaSession.setPositionState({ duration, position, playbackRate: rate });
+      if ((track?.kind === 'episode' || track?.kind === 'song') && duration > 0 && position <= duration) {
+        navigator.mediaSession.setPositionState({ duration, position, playbackRate: track.kind === 'song' ? 1 : rate });
       }
     } catch {
       /* ignoré */
@@ -363,6 +524,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
       liveSong,
       playLive,
       playEpisode,
+      playSongs,
       toggle,
       pause,
       seek,
@@ -373,9 +535,10 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
       setLiveSong,
       savedPosition: readPos,
       isCurrent: (id: string) => track?.kind === 'episode' && track.episode.id === id,
+      isCurrentSong: (id: number) => track?.kind === 'song' && track.song.id === id,
       stop,
     }),
-    [track, status, position, duration, rate, liveSong, playLive, playEpisode, toggle, pause, seek, skip, setRate, next, prev, setLiveSong, stop],
+    [track, status, position, duration, rate, liveSong, playLive, playEpisode, playSongs, toggle, pause, seek, skip, setRate, next, prev, setLiveSong, stop],
   );
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

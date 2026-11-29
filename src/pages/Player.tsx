@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { STATIONS } from '../config';
-import { formatClock, prettyTitle } from '../lib/format';
+import { formatClock, frTypo, prettyTitle } from '../lib/format';
 import { useSettings } from '../lib/settings';
 import { usePlayer } from '../player/PlayerContext';
 import { Back15, ChevronDown, Fwd30, Next, Pause, Play, Prev, Spinner } from '../components/Icons';
@@ -21,11 +21,14 @@ export default function Player() {
   }, [tr]);
   if (!tr) return null;
   const live = tr.kind === 'live';
+  // La musique à la demande : ni saut de 15/30 s ni vitesse (ce sont des gestes de podcast).
+  const song = tr.kind === 'song' ? tr.song : null;
   const st = tr.kind === 'live' ? STATIONS[tr.station] : null;
-  const art =
-    tr.kind === 'live' ? p.liveSong?.art ?? `${import.meta.env.BASE_URL}brand/logo.png` : tr.episode.art ?? tr.podcast.art;
-  const title = tr.kind === 'live' ? p.liveSong?.title || st!.name : prettyTitle(tr.episode.title, lang);
-  const sub = tr.kind === 'live' ? p.liveSong?.artist || s.player.live : tr.podcast.title;
+  const logo = `${import.meta.env.BASE_URL}brand/logo.png`;
+  const art = tr.kind === 'live' ? p.liveSong?.art ?? logo : tr.kind === 'song' ? tr.song.art ?? logo : tr.episode.art ?? tr.podcast.art;
+  const title = tr.kind === 'live' ? p.liveSong?.title || st!.name : tr.kind === 'song' ? tr.song.title : prettyTitle(tr.episode.title, lang);
+  const sub =
+    tr.kind === 'live' ? p.liveSong?.artist || s.player.live : tr.kind === 'song' ? tr.source?.title ?? s.ondemand.title : tr.podcast.title;
   const busy = p.status === 'loading';
   const on = p.status === 'playing' || busy;
   const pct = !live && p.duration > 0 ? (p.position / p.duration) * 100 : 0;
@@ -41,6 +44,7 @@ export default function Player() {
       <div className="player-kicker">{live ? `${s.player.live} · ${st!.name}` : sub}</div>
       <h1 className="player-title">{title}</h1>
       {live && p.liveSong?.artist && <div className="player-sub">{p.liveSong.artist}</div>}
+      {song && <div className="player-sub">{song.artist}</div>}
 
       {!live && (
         <div className="scrub">
@@ -63,11 +67,11 @@ export default function Player() {
 
       <div className="controls">
         {!live && (
-          <button onClick={p.prev} aria-label={s.player.prev} className="ctl">
+          <button onClick={p.prev} aria-label={song ? s.player.prevSong : s.player.prev} className="ctl">
             <Prev size={28} />
           </button>
         )}
-        {!live && (
+        {!live && !song && (
           <button onClick={() => p.skip(-15)} aria-label={s.player.back15} className="ctl">
             <Back15 size={30} />
           </button>
@@ -75,20 +79,28 @@ export default function Player() {
         <button className={`bigplay${on ? ' on' : ''}`} onClick={p.toggle} aria-label={on ? s.common.pause : s.common.play}>
           {busy ? <Spinner size={38} /> : on ? <Pause size={38} /> : <Play size={38} />}
         </button>
-        {!live && (
+        {!live && !song && (
           <button onClick={() => p.skip(30)} aria-label={s.player.fwd30} className="ctl">
             <Fwd30 size={30} />
           </button>
         )}
         {!live && (
-          <button onClick={p.next} aria-label={s.player.next} className="ctl">
+          <button onClick={p.next} aria-label={song ? s.player.nextSong : s.player.next} className="ctl">
             <Next size={28} />
           </button>
         )}
       </div>
       {p.status === 'error' && <p className="center error">{s.player.error}</p>}
 
-      {!live && (
+      {/* Les mots de Marvin sur les titres sont écrits en français : on ne les montre qu'en français. */}
+      {song?.note && lang === 'fr' && (
+        <aside className="player-note">
+          <div className="card-label">{s.ondemand.marvinNote}</div>
+          <p>{frTypo(song.note)}</p>
+        </aside>
+      )}
+
+      {!live && !song && (
         <div className="rates" aria-label={s.player.speed}>
           {RATES.map((r) => (
             <button key={r} className={`chip${p.rate === r ? ' on' : ''}`} onClick={() => p.setRate(r)}>

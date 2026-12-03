@@ -1,6 +1,33 @@
 {
-  "updatedAt": "2026-12-02T05:50:17.391Z",
+  "updatedAt": "2026-12-03T07:32:49.649Z",
   "videos": [
+    {
+      "id": "EcJugLhINLk",
+      "title": "Guerre en Ukraine : frappes russes meurtrières sur Kiev, la France dénonce « l'escalade… #Shorts",
+      "publishedAt": "2026-12-03",
+      "kind": "short",
+      "seconds": null,
+      "series": "matinale",
+      "description": "L'analyse du jour de La Matinale, en une minute, d'après les dépêches de Le Monde et franceinfo."
+    },
+    {
+      "id": "HQMtMgZhHGM",
+      "title": "Budget de la Sécu rejeté en commission : l'Assemblée file vers un 49.3 #Shorts",
+      "publishedAt": "2026-12-03",
+      "kind": "short",
+      "seconds": 59,
+      "series": "matinale",
+      "description": "L'analyse du jour de La Matinale, en une minute, d'après la dépêche de franceinfo."
+    },
+    {
+      "id": "kvCT2oFVQ_U",
+      "title": "L'Europe de l'IA : huit géants industriels s'unissent pour défier les USA et la Chine… #Shorts",
+      "publishedAt": "2026-12-03",
+      "kind": "short",
+      "seconds": null,
+      "series": "matinale",
+      "description": "L'analyse du jour de La Matinale, en une minute, d'après les dépêches de Actuia, franceinfo et Le Monde."
+    },
     {
       "id": "H3CULls4YvQ",
       "title": "Macron appelle l'Europe à réduire sa dépendance à Nvidia et diversifier ses… #Shorts",

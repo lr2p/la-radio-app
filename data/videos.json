@@ -1,6 +1,24 @@
 {
-  "updatedAt": "2026-12-03T07:32:49.649Z",
+  "updatedAt": "2026-12-04T06:51:05.633Z",
   "videos": [
+    {
+      "id": "iOkMBrQUaWQ",
+      "title": "IA : Nvidia au cœur d'une enquête du Congrès américain et bitcoin en chute libre #Shorts",
+      "publishedAt": "2026-12-04",
+      "kind": "short",
+      "seconds": null,
+      "series": "matinale",
+      "description": "L'analyse du jour de La Matinale, en une minute, d'après la dépêche de Le Monde."
+    },
+    {
+      "id": "xsXema2IhHs",
+      "title": "Ukraine : conférence à Paris contre la « flotte fantôme » russe et tensions avec Moscou #Shorts",
+      "publishedAt": "2026-12-04",
+      "kind": "short",
+      "seconds": null,
+      "series": "matinale",
+      "description": "L'analyse du jour de La Matinale, en une minute, d'après les dépêches de Le Monde et franceinfo."
+    },
     {
       "id": "EcJugLhINLk",
       "title": "Guerre en Ukraine : frappes russes meurtrières sur Kiev, la France dénonce « l'escalade… #Shorts",

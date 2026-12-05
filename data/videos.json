@@ -1,6 +1,33 @@
 {
-  "updatedAt": "2026-12-04T06:51:05.633Z",
+  "updatedAt": "2026-12-05T10:47:56.761Z",
   "videos": [
+    {
+      "id": "ARKQ5cDUqBE",
+      "title": "Ukraine : Paris et Londres sommés par Moscou, tensions diplomatiques autour des… #Shorts",
+      "publishedAt": "2026-12-05",
+      "kind": "short",
+      "seconds": null,
+      "series": "matinale",
+      "description": "L'analyse du jour de La Matinale, en une minute, d'après les dépêches de Le Monde et franceinfo."
+    },
+    {
+      "id": "PR5L1Cv5rls",
+      "title": "Présidentielle 2027 : les candidats débattent d'une IA souveraine, un collectif réclame… #Shorts",
+      "publishedAt": "2026-12-05",
+      "kind": "short",
+      "seconds": null,
+      "series": "matinale",
+      "description": "L'analyse du jour de La Matinale, en une minute, d'après les dépêches de Le Monde et franceinfo."
+    },
+    {
+      "id": "l_wt9AISN3g",
+      "title": "Détroit d'Ormuz : attaques de navires et crash d'un F-16 américain, tensions croissantes… #Shorts",
+      "publishedAt": "2026-12-05",
+      "kind": "short",
+      "seconds": null,
+      "series": "matinale",
+      "description": "L'analyse du jour de La Matinale, en une minute, d'après la dépêche de Le Monde."
+    },
     {
       "id": "iOkMBrQUaWQ",
       "title": "IA : Nvidia au cœur d'une enquête du Congrès américain et bitcoin en chute libre #Shorts",

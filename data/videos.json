@@ -1,6 +1,33 @@
 {
-  "updatedAt": "2026-12-05T10:47:56.761Z",
+  "updatedAt": "2026-12-06T13:35:13.294Z",
   "videos": [
+    {
+      "id": "0T6epMAofk0",
+      "title": "Présidentielle 2027 : Mélenchon au Havre appelle la gauche au ralliement face à… #Shorts",
+      "publishedAt": "2026-12-06",
+      "kind": "short",
+      "seconds": 62,
+      "series": "matinale",
+      "description": "L'analyse du jour de La Matinale, en une minute, d'après les dépêches de Le Monde et franceinfo."
+    },
+    {
+      "id": "in5RP8b22fw",
+      "title": "Ukraine : frappes russes meurtrières et durcissement français des visas pour les Russes #Shorts",
+      "publishedAt": "2026-12-06",
+      "kind": "short",
+      "seconds": null,
+      "series": "matinale",
+      "description": "L'analyse du jour de La Matinale, en une minute, d'après les dépêches de Le Monde et franceinfo."
+    },
+    {
+      "id": "kOZhfo7ZPRo",
+      "title": "Grève des remorqueurs : les ports français bloqués face à Bruxelles #Shorts",
+      "publishedAt": "2026-12-06",
+      "kind": "short",
+      "seconds": null,
+      "series": "matinale",
+      "description": "L'analyse du jour de La Matinale, en une minute, d'après les dépêches de franceinfo et Le Monde."
+    },
     {
       "id": "ARKQ5cDUqBE",
       "title": "Ukraine : Paris et Londres sommés par Moscou, tensions diplomatiques autour des… #Shorts",

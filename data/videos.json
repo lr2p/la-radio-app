@@ -1,6 +1,33 @@
 {
-  "updatedAt": "2026-12-06T13:35:13.294Z",
+  "updatedAt": "2026-12-07T15:29:46.593Z",
   "videos": [
+    {
+      "id": "3Goo-rccXxI",
+      "title": "Climat : le gouvernement dévoile un plan de 50 milliards d'euros pour adapter la France… #Shorts",
+      "publishedAt": "2026-12-07",
+      "kind": "short",
+      "seconds": null,
+      "series": "matinale",
+      "description": "L'analyse du jour de La Matinale, en une minute, d'après les dépêches de franceinfo et Le Monde."
+    },
+    {
+      "id": "ZFJThz3lNX0",
+      "title": "BrixHub : trois mises en examen dans l'affaire des 10 milliards de données personnelles… #Shorts",
+      "publishedAt": "2026-12-07",
+      "kind": "short",
+      "seconds": null,
+      "series": "matinale",
+      "description": "L'analyse du jour de La Matinale, en une minute, d'après la dépêche de France 24."
+    },
+    {
+      "id": "cbiluc8emjc",
+      "title": "Présidentielle 2027 : meetings et sondages bousculent la campagne (Glucksmann, Roussel,… #Shorts",
+      "publishedAt": "2026-12-07",
+      "kind": "short",
+      "seconds": null,
+      "series": "matinale",
+      "description": "L'analyse du jour de La Matinale, en une minute, d'après les dépêches de France 24, franceinfo et Le Monde."
+    },
     {
       "id": "0T6epMAofk0",
       "title": "Présidentielle 2027 : Mélenchon au Havre appelle la gauche au ralliement face à… #Shorts",

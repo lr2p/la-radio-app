@@ -1,6 +1,33 @@
 {
-  "updatedAt": "2026-12-07T15:29:46.593Z",
+  "updatedAt": "2026-12-08T05:05:21.582Z",
   "videos": [
+    {
+      "id": "VW9Z-yTQQVs",
+      "title": "Ukraine : Trump menace de suspendre l'aide américaine en cas de shutdown #Shorts",
+      "publishedAt": "2026-12-08",
+      "kind": "short",
+      "seconds": null,
+      "series": "matinale",
+      "description": "L'analyse du jour de La Matinale, en une minute, d'après les dépêches de Le Monde et franceinfo."
+    },
+    {
+      "id": "alIWzhKQX2M",
+      "title": "Mobilisation lycéens-étudiants : Lecornu joue son va-tout avec 60 000 places en plus #Shorts",
+      "publishedAt": "2026-12-08",
+      "kind": "short",
+      "seconds": null,
+      "series": "matinale",
+      "description": "L'analyse du jour de La Matinale, en une minute, d'après les dépêches de Le Monde et franceinfo."
+    },
+    {
+      "id": "q_Cql5F2Aas",
+      "title": "IA : la Californie veut freiner l'auto-amélioration des IA, face à la Maison Blanche #Shorts",
+      "publishedAt": "2026-12-08",
+      "kind": "short",
+      "seconds": null,
+      "series": "matinale",
+      "description": "L'analyse du jour de La Matinale, en une minute, d'après la dépêche de Le Monde."
+    },
     {
       "id": "3Goo-rccXxI",
       "title": "Climat : le gouvernement dévoile un plan de 50 milliards d'euros pour adapter la France… #Shorts",

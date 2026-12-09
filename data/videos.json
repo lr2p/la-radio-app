@@ -1,6 +1,33 @@
 {
-  "updatedAt": "2026-12-08T05:05:21.582Z",
+  "updatedAt": "2026-12-09T21:10:03.517Z",
   "videos": [
+    {
+      "id": "G597H4eMlgA",
+      "title": "49.3 sur le budget de la Sécu : motions de censure et bras de fer avec le RN #Shorts",
+      "publishedAt": "2026-12-09",
+      "kind": "short",
+      "seconds": 62,
+      "series": "matinale",
+      "description": "L'analyse du jour de La Matinale, en une minute, d'après la dépêche de franceinfo."
+    },
+    {
+      "id": "rcrGY9vpMjY",
+      "title": "Escalade au Yémen : les houthistes frappent Riyad #Shorts",
+      "publishedAt": "2026-12-09",
+      "kind": "short",
+      "seconds": 67,
+      "series": "matinale",
+      "description": "L'analyse du jour de La Matinale, en une minute, d'après la dépêche de Le Monde."
+    },
+    {
+      "id": "yfaW-dMc1c8",
+      "title": "IA : Anthropic bride ses modèles, OpenAI visé après une tuerie au Canada #Shorts",
+      "publishedAt": "2026-12-09",
+      "kind": "short",
+      "seconds": 64,
+      "series": "matinale",
+      "description": "L'analyse du jour de La Matinale, en une minute, d'après les dépêches de franceinfo et Le Monde."
+    },
     {
       "id": "VW9Z-yTQQVs",
       "title": "Ukraine : Trump menace de suspendre l'aide américaine en cas de shutdown #Shorts",

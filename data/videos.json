@@ -1,6 +1,33 @@
 {
-  "updatedAt": "2026-12-09T21:10:03.517Z",
+  "updatedAt": "2026-12-10T10:26:54.473Z",
   "videos": [
+    {
+      "id": "HWWO6Ngd9h4",
+      "title": "Budget 2027 : Lecornu s'apprête à passer en force avec le 49.3 #Shorts",
+      "publishedAt": "2026-12-10",
+      "kind": "short",
+      "seconds": null,
+      "series": "matinale",
+      "description": "L'analyse du jour de La Matinale, en une minute, d'après la dépêche de franceinfo."
+    },
+    {
+      "id": "KS0P5L_WlJE",
+      "title": "Présidentielle 2027 : le calendrier électoral relancé #Shorts",
+      "publishedAt": "2026-12-10",
+      "kind": "short",
+      "seconds": 59,
+      "series": "matinale",
+      "description": "L'analyse du jour de La Matinale, en une minute, d'après la dépêche de franceinfo."
+    },
+    {
+      "id": "VA_zyAnlAGQ",
+      "title": "IA : OpenAI révèle l'empreinte eau et énergie de ChatGPT #Shorts",
+      "publishedAt": "2026-12-10",
+      "kind": "short",
+      "seconds": null,
+      "series": "matinale",
+      "description": "L'analyse du jour de La Matinale, en une minute, d'après la dépêche de Le Monde."
+    },
     {
       "id": "G597H4eMlgA",
       "title": "49.3 sur le budget de la Sécu : motions de censure et bras de fer avec le RN #Shorts",

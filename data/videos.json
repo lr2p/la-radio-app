@@ -1,6 +1,33 @@
 {
-  "updatedAt": "2026-12-12T14:51:37.905Z",
+  "updatedAt": "2026-12-13T06:27:49.590Z",
   "videos": [
+    {
+      "id": "1bnMoUglHA0",
+      "title": "Cyberattaques : Bercy de nouveau visé, la France en première ligne du risque numérique #Shorts",
+      "publishedAt": "2026-12-13",
+      "kind": "short",
+      "seconds": null,
+      "series": "matinale",
+      "description": "L'analyse du jour de La Matinale, en une minute, d'après les dépêches de Le Monde et franceinfo."
+    },
+    {
+      "id": "5JbFN7f44pU",
+      "title": "Budget 2027 : l'Etat assumera plus de la moitié de l'effort de 4 milliards d'euros #Shorts",
+      "publishedAt": "2026-12-13",
+      "kind": "short",
+      "seconds": null,
+      "series": "matinale",
+      "description": "L'analyse du jour de La Matinale, en une minute, d'après les dépêches de Le Monde et franceinfo."
+    },
+    {
+      "id": "erUh1CcFBuQ",
+      "title": "Guerre en Ukraine : Poutine au G20 par visioconférence, violences meurtrières à Zaporijia #Shorts",
+      "publishedAt": "2026-12-13",
+      "kind": "short",
+      "seconds": null,
+      "series": "matinale",
+      "description": "L'analyse du jour de La Matinale, en une minute, d'après la dépêche de Le Monde."
+    },
     {
       "id": "9-5TMP5cFBg",
       "title": "Ukraine : une trêve de fin d'année acceptée par Poutine et Zelensky #Shorts",

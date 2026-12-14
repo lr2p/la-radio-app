@@ -1,6 +1,33 @@
 {
-  "updatedAt": "2026-12-13T06:27:49.590Z",
+  "updatedAt": "2026-12-14T14:16:45.826Z",
   "videos": [
+    {
+      "id": "8VpcTby8b8g",
+      "title": "IA : OpenAI fragilisé par les doutes des marchés sur son modèle économique, pendant que… #Shorts",
+      "publishedAt": "2026-12-14",
+      "kind": "short",
+      "seconds": null,
+      "series": "matinale",
+      "description": "L'analyse du jour de La Matinale, en une minute, d'après la dépêche de Le Monde."
+    },
+    {
+      "id": "A_qvuk3jKSE",
+      "title": "Présidentielle 2027 : consultation des partis sur le calendrier du scrutin et… #Shorts",
+      "publishedAt": "2026-12-14",
+      "kind": "short",
+      "seconds": null,
+      "series": "matinale",
+      "description": "L'analyse du jour de La Matinale, en une minute, d'après les dépêches de franceinfo et Le Monde."
+    },
+    {
+      "id": "nVEvcYRl8zE",
+      "title": "Guerre en Ukraine : Macron plaide pour le soutien à Kiev avant le G20 en Floride, où… #Shorts",
+      "publishedAt": "2026-12-14",
+      "kind": "short",
+      "seconds": null,
+      "series": "matinale",
+      "description": "L'analyse du jour de La Matinale, en une minute, d'après la dépêche de Le Monde."
+    },
     {
       "id": "1bnMoUglHA0",
       "title": "Cyberattaques : Bercy de nouveau visé, la France en première ligne du risque numérique #Shorts",

@@ -1,6 +1,33 @@
 {
-  "updatedAt": "2026-12-14T14:16:45.826Z",
+  "updatedAt": "2026-12-16T17:18:50.739Z",
   "videos": [
+    {
+      "id": "1OVO7aqbxoM",
+      "title": "Guerre en Ukraine : le plus grand échange de prisonniers depuis le début du conflit #Shorts",
+      "publishedAt": "2026-12-16",
+      "kind": "short",
+      "seconds": null,
+      "series": "matinale",
+      "description": "L'analyse du jour de La Matinale, en une minute, d'après la dépêche de Le Monde."
+    },
+    {
+      "id": "E6mUE4V0Has",
+      "title": "G20 de Miami : une déclaration finale sans un mot sur l'Ukraine, Macron salue l'unité… #Shorts",
+      "publishedAt": "2026-12-16",
+      "kind": "short",
+      "seconds": null,
+      "series": "matinale",
+      "description": "L'analyse du jour de La Matinale, en une minute, d'après les dépêches de Le Monde et franceinfo."
+    },
+    {
+      "id": "k-lV6aslt7k",
+      "title": "Conduite assistée de Tesla : feu vert en France dès janvier 2027 #Shorts",
+      "publishedAt": "2026-12-16",
+      "kind": "short",
+      "seconds": 64,
+      "series": "matinale",
+      "description": "L'analyse du jour de La Matinale, en une minute, d'après la dépêche de Le Monde."
+    },
     {
       "id": "8VpcTby8b8g",
       "title": "IA : OpenAI fragilisé par les doutes des marchés sur son modèle économique, pendant que… #Shorts",

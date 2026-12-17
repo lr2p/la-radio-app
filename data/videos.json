@@ -1,6 +1,33 @@
 {
-  "updatedAt": "2026-12-16T17:18:50.739Z",
+  "updatedAt": "2026-12-17T13:14:39.033Z",
   "videos": [
+    {
+      "id": "CazTg3eTu20",
+      "title": "Essais nucléaires en Algérie : Tebboune relance la France sur les indemnisations #Shorts",
+      "publishedAt": "2026-12-17",
+      "kind": "short",
+      "seconds": null,
+      "series": "matinale",
+      "description": "L'analyse du jour de La Matinale, en une minute, d'après les dépêches de France 24 et Le Monde."
+    },
+    {
+      "id": "kM6qDqKVt54",
+      "title": "Ukraine : sommet européen et bouclier antibalistique, Macron promet des intercepteurs #Shorts",
+      "publishedAt": "2026-12-17",
+      "kind": "short",
+      "seconds": null,
+      "series": "matinale",
+      "description": "L'analyse du jour de La Matinale, en une minute, d'après les dépêches de Le Monde et franceinfo."
+    },
+    {
+      "id": "pyBSfUYfJtY",
+      "title": "Budget 2027 : Lecornu force le passage avec le 49.3 #Shorts",
+      "publishedAt": "2026-12-17",
+      "kind": "short",
+      "seconds": null,
+      "series": "matinale",
+      "description": "L'analyse du jour de La Matinale, en une minute, d'après la dépêche de franceinfo."
+    },
     {
       "id": "1OVO7aqbxoM",
       "title": "Guerre en Ukraine : le plus grand échange de prisonniers depuis le début du conflit #Shorts",

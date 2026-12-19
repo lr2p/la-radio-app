@@ -1,6 +1,33 @@
 {
-  "updatedAt": "2026-12-18T05:29:25.035Z",
+  "updatedAt": "2026-12-19T18:29:06.803Z",
   "videos": [
+    {
+      "id": "4TDME0GTKjk",
+      "title": "Samedi 19 décembre sous haute tension : parcours République-Nation interdit, la… #Shorts",
+      "publishedAt": "2026-12-19",
+      "kind": "short",
+      "seconds": null,
+      "series": "matinale",
+      "description": "L'analyse du jour de La Matinale, en une minute, d'après les dépêches de franceinfo, France 24 et Le Monde."
+    },
+    {
+      "id": "DYKbfOttq3Q",
+      "title": "Deepfakes : de faux portraits générés par l'IA des suspects du meurtre de Valentin Rey… #Shorts",
+      "publishedAt": "2026-12-19",
+      "kind": "short",
+      "seconds": null,
+      "series": "matinale",
+      "description": "L'analyse du jour de La Matinale, en une minute, d'après la dépêche de France 24."
+    },
+    {
+      "id": "K2jvyMS9gug",
+      "title": "Budget 2027 adopté : Lecornu survit à la censure, 60 milliards d'économies et des… #Shorts",
+      "publishedAt": "2026-12-19",
+      "kind": "short",
+      "seconds": 86,
+      "series": "matinale",
+      "description": "L'analyse du jour de La Matinale, en une minute, d'après les dépêches de Le Monde et franceinfo."
+    },
     {
       "id": "BWAn2J9EWdY",
       "title": "Affaire Epstein : le Congrès passe outre le veto de Trump #Shorts",

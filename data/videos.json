@@ -1,6 +1,33 @@
 {
-  "updatedAt": "2026-12-20T12:26:30.350Z",
+  "updatedAt": "2026-12-22T06:47:21.878Z",
   "videos": [
+    {
+      "id": "K7gdQdsZGjI",
+      "title": "La Russie prépare de nouvelles frappes de missiles sur l'Ukraine, alerte Zelensky #Shorts",
+      "publishedAt": "2026-12-22",
+      "kind": "short",
+      "seconds": 58,
+      "series": "matinale",
+      "description": "L'analyse du jour de La Matinale, en une minute, d'après la dépêche de Le Monde."
+    },
+    {
+      "id": "hbo4cyA9Wj4",
+      "title": "Les Etats-Unis restreignent l'export de puces, Pékin promet une réponse « vigoureuse » #Shorts",
+      "publishedAt": "2026-12-22",
+      "kind": "short",
+      "seconds": null,
+      "series": "matinale",
+      "description": "L'analyse du jour de La Matinale, en une minute, d'après les dépêches de Le Monde et franceinfo."
+    },
+    {
+      "id": "ohNZjvcef5E",
+      "title": "Fin de la FINUL : Macron au Liban appelle à une nouvelle mission multinationale #Shorts",
+      "publishedAt": "2026-12-22",
+      "kind": "short",
+      "seconds": null,
+      "series": "matinale",
+      "description": "L'analyse du jour de La Matinale, en une minute, d'après la dépêche de franceinfo."
+    },
     {
       "id": "3TBKtx6RRPI",
       "title": "Mobilisation du 19 décembre : la France sous tension face à la vie chère #Shorts",

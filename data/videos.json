@@ -1,6 +1,33 @@
 {
-  "updatedAt": "2026-12-22T06:47:21.878Z",
+  "updatedAt": "2026-12-23T11:32:39.469Z",
   "videos": [
+    {
+      "id": "_DWV4maOz9I",
+      "title": "SpaceX réussit un doublé historique : les deux étages de Starship récupérés, cap sur la… #Shorts",
+      "publishedAt": "2026-12-23",
+      "kind": "short",
+      "seconds": null,
+      "series": "matinale",
+      "description": "L'analyse du jour de La Matinale, en une minute, d'après les dépêches de Le Monde et franceinfo."
+    },
+    {
+      "id": "l0xmfyLsfqE",
+      "title": "Présidentielle 2027 : Marine Le Pen envisage de retirer son pourvoi pour éviter… #Shorts",
+      "publishedAt": "2026-12-23",
+      "kind": "short",
+      "seconds": null,
+      "series": "matinale",
+      "description": "L'analyse du jour de La Matinale, en une minute, d'après les dépêches de Le Monde et franceinfo."
+    },
+    {
+      "id": "vYmrDzdt3vY",
+      "title": "Guerre en Ukraine : frappes meurtrières sur Zaporijjia et Kiev à la veille de la trêve… #Shorts",
+      "publishedAt": "2026-12-23",
+      "kind": "short",
+      "seconds": 52,
+      "series": "matinale",
+      "description": "L'analyse du jour de La Matinale, en une minute, d'après les dépêches de Le Monde et franceinfo."
+    },
     {
       "id": "K7gdQdsZGjI",
       "title": "La Russie prépare de nouvelles frappes de missiles sur l'Ukraine, alerte Zelensky #Shorts",

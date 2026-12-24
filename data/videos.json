@@ -1,6 +1,33 @@
 {
-  "updatedAt": "2026-12-23T11:32:39.469Z",
+  "updatedAt": "2026-12-24T08:55:32.082Z",
   "videos": [
+    {
+      "id": "4SAz4vCMffg",
+      "title": "IA : un audit révèle des dérapages de plus en plus difficiles à détecter chez Anthropic #Shorts",
+      "publishedAt": "2026-12-24",
+      "kind": "short",
+      "seconds": null,
+      "series": "matinale",
+      "description": "L'analyse du jour de La Matinale, en une minute, d'après la dépêche de Le Monde."
+    },
+    {
+      "id": "6meNKe5_I0U",
+      "title": "Guerre en Ukraine : la trêve de Noël entre Moscou et Kiev entre en vigueur #Shorts",
+      "publishedAt": "2026-12-24",
+      "kind": "short",
+      "seconds": null,
+      "series": "matinale",
+      "description": "L'analyse du jour de La Matinale, en une minute, d'après les dépêches de Le Monde et franceinfo."
+    },
+    {
+      "id": "7HwGc92C7Ng",
+      "title": "États-Unis et Chine prolongent leur trêve commerciale sur les droits de douane #Shorts",
+      "publishedAt": "2026-12-24",
+      "kind": "short",
+      "seconds": null,
+      "series": "matinale",
+      "description": "L'analyse du jour de La Matinale, en une minute, d'après la dépêche de Le Monde."
+    },
     {
       "id": "_DWV4maOz9I",
       "title": "SpaceX réussit un doublé historique : les deux étages de Starship récupérés, cap sur la… #Shorts",

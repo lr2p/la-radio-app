@@ -1,6 +1,33 @@
 {
-  "updatedAt": "2026-12-24T08:55:32.082Z",
+  "updatedAt": "2026-12-26T18:54:17.627Z",
   "videos": [
+    {
+      "id": "4VGU147ki74",
+      "title": "Alpine A390 : plus de 1 100 voitures électriques immobilisées pour risque d'incendie #Shorts",
+      "publishedAt": "2026-12-26",
+      "kind": "short",
+      "seconds": null,
+      "series": "matinale",
+      "description": "L'analyse du jour de La Matinale, en une minute, d'après les dépêches de Le Monde et franceinfo."
+    },
+    {
+      "id": "rkDjGxjLPHc",
+      "title": "Guerre en Ukraine : la Russie reprend ses frappes sur Kiev dès la fin de la trêve de Noël #Shorts",
+      "publishedAt": "2026-12-26",
+      "kind": "short",
+      "seconds": null,
+      "series": "matinale",
+      "description": "L'analyse du jour de La Matinale, en une minute, d'après les dépêches de Le Monde et franceinfo."
+    },
+    {
+      "id": "vAJARZPjGdU",
+      "title": "Disparition inquiétante de Joy, 15 ans, en Meurthe-et-Moselle : une battue organisée ce… #Shorts",
+      "publishedAt": "2026-12-26",
+      "kind": "short",
+      "seconds": null,
+      "series": "matinale",
+      "description": "L'analyse du jour de La Matinale, en une minute, d'après les dépêches de franceinfo et Le Monde."
+    },
     {
       "id": "4SAz4vCMffg",
       "title": "IA : un audit révèle des dérapages de plus en plus difficiles à détecter chez Anthropic #Shorts",

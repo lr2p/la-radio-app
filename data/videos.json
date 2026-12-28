@@ -1,6 +1,33 @@
 {
-  "updatedAt": "2026-12-27T13:26:39.127Z",
+  "updatedAt": "2026-12-28T19:07:57.947Z",
   "videos": [
+    {
+      "id": "V0QdyUyBl_g",
+      "title": "Cuba : Trump entretient le doute sur une possible offensive militaire #Shorts",
+      "publishedAt": "2026-12-28",
+      "kind": "short",
+      "seconds": null,
+      "series": "matinale",
+      "description": "L'analyse du jour de La Matinale, en une minute, d'après les dépêches de Le Monde et franceinfo."
+    },
+    {
+      "id": "gOhp1nSzsJc",
+      "title": "Cyberattaque chez Mistral AI, le champion français de l'intelligence artificielle #Shorts",
+      "publishedAt": "2026-12-28",
+      "kind": "short",
+      "seconds": null,
+      "series": "matinale",
+      "description": "L'analyse du jour de La Matinale, en une minute, d'après les dépêches de franceinfo et Actuia."
+    },
+    {
+      "id": "uo3WTHQOo58",
+      "title": "Missile russe abattu en Finlande : l'Europe face aux violations d'espace aérien #Shorts",
+      "publishedAt": "2026-12-28",
+      "kind": "short",
+      "seconds": null,
+      "series": "matinale",
+      "description": "L'analyse du jour de La Matinale, en une minute, d'après les dépêches de Le Monde et franceinfo."
+    },
     {
       "id": "RYrZoxSoRH0",
       "title": "Guerre en Ukraine : fin de la trêve de Noël, frappes russes sur Kiev avec des missiles… #Shorts",

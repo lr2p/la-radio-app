@@ -1,6 +1,33 @@
 {
-  "updatedAt": "2026-12-28T19:07:57.947Z",
+  "updatedAt": "2026-12-29T12:39:27.691Z",
   "videos": [
+    {
+      "id": "UOlSS5mDL_c",
+      "title": "Cyberattaques : Bercy touché, cadastre et amendes en ligne perturbés #Shorts",
+      "publishedAt": "2026-12-29",
+      "kind": "short",
+      "seconds": null,
+      "series": "matinale",
+      "description": "L'analyse du jour de La Matinale, en une minute, d'après les dépêches de Le Monde et franceinfo."
+    },
+    {
+      "id": "ZOhwkJ-OuKk",
+      "title": "Frappes américaines sur Cuba : tension diplomatique et réactions en France #Shorts",
+      "publishedAt": "2026-12-29",
+      "kind": "short",
+      "seconds": null,
+      "series": "matinale",
+      "description": "L'analyse du jour de La Matinale, en une minute, d'après les dépêches de Le Monde et franceinfo."
+    },
+    {
+      "id": "awO1xrqXk_k",
+      "title": "Russie : missile abattu en Finlande et offensive majeure annoncée en Ukraine #Shorts",
+      "publishedAt": "2026-12-29",
+      "kind": "short",
+      "seconds": null,
+      "series": "matinale",
+      "description": "L'analyse du jour de La Matinale, en une minute, d'après la dépêche de Le Monde."
+    },
     {
       "id": "V0QdyUyBl_g",
       "title": "Cuba : Trump entretient le doute sur une possible offensive militaire #Shorts",

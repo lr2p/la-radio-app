@@ -1,6 +1,33 @@
 {
-  "updatedAt": "2026-12-30T11:56:41.475Z",
+  "updatedAt": "2026-12-31T09:30:06.927Z",
   "videos": [
+    {
+      "id": "3HCAgLKxxNo",
+      "title": "Budget 2027 : le Conseil constitutionnel valide l'essentiel, la France aura un budget au… #Shorts",
+      "publishedAt": "2026-12-31",
+      "kind": "short",
+      "seconds": null,
+      "series": "matinale",
+      "description": "L'analyse du jour de La Matinale, en une minute, d'après les dépêches de Le Monde, franceinfo et France 24."
+    },
+    {
+      "id": "Ofsodp2j68k",
+      "title": "Ukraine : trêve du Nouvel An en vigueur et nouveau cycle de négociations sous médiation… #Shorts",
+      "publishedAt": "2026-12-31",
+      "kind": "short",
+      "seconds": 56,
+      "series": "matinale",
+      "description": "L'analyse du jour de La Matinale, en une minute, d'après les dépêches de franceinfo et Le Monde."
+    },
+    {
+      "id": "sWBTY0n6-gk",
+      "title": "Cyberattaques en série contre l'Assemblée nationale : la France à la merci des pirates #Shorts",
+      "publishedAt": "2026-12-31",
+      "kind": "short",
+      "seconds": 64,
+      "series": "matinale",
+      "description": "L'analyse du jour de La Matinale, en une minute, d'après les dépêches de France 24 et franceinfo."
+    },
     {
       "id": "2nswIeh9chk",
       "title": "Cyberattaque massive chez Google : des secrets de l'IA Gemini dérobés #Shorts",

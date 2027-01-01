@@ -1,6 +1,33 @@
 {
-  "updatedAt": "2026-12-31T09:30:06.927Z",
+  "updatedAt": "2027-01-01T16:44:51.954Z",
   "videos": [
+    {
+      "id": "CYWO4PjOSGM",
+      "title": "Cyberattaques massives contre les services publics français : réunion de crise lundi #Shorts",
+      "publishedAt": "2027-01-01",
+      "kind": "short",
+      "seconds": null,
+      "series": "matinale",
+      "description": "L'analyse du jour de La Matinale, en une minute, d'après les dépêches de Le Monde et franceinfo."
+    },
+    {
+      "id": "D7t2atFu7U8",
+      "title": "La tempête Eric frappe la France : 63 départements en vigilance orange #Shorts",
+      "publishedAt": "2027-01-01",
+      "kind": "short",
+      "seconds": null,
+      "series": "matinale",
+      "description": "L'analyse du jour de La Matinale, en une minute, d'après les dépêches de franceinfo et Le Monde."
+    },
+    {
+      "id": "K4UT4I2vhg8",
+      "title": "Derniers vœux d'Emmanuel Macron : bilan et appel à l'unité avant la fin de son quinquennat #Shorts",
+      "publishedAt": "2027-01-01",
+      "kind": "short",
+      "seconds": null,
+      "series": "matinale",
+      "description": "L'analyse du jour de La Matinale, en une minute, d'après les dépêches de Le Monde et franceinfo."
+    },
     {
       "id": "3HCAgLKxxNo",
       "title": "Budget 2027 : le Conseil constitutionnel valide l'essentiel, la France aura un budget au… #Shorts",
